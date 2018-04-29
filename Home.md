@@ -32,6 +32,7 @@
   * Needs porting of the driver wholesale from L4T. Mainline has no Tegra X1 audio support (just some ACONNECT scaffolding). We do have a codec driver but it's useless alone.
 * USB
   * xhci seems to work by default via switch dock
+  * device mode does not work yet, see [[USB]]
 
 ## Userland crap
 
