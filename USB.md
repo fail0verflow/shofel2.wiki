@@ -125,4 +125,5 @@ note that the p values are different in uboot and in linux.
 ## Type C connector
 
 As per [teardown by techinsinde](http://techinsights.com/about-techinsights/overview/blog/nintendo-switch-teardown/), the Type C connector is connected through a Pericom
-[PI3USB30532](https://www.diodes.com/products/connectivity-and-timing/switches-mux/protocol-switches/usb-switches/part/PI3USB30532)
+[PI3USB30532](https://www.diodes.com/products/connectivity-and-timing/switches-mux/protocol-switches/usb-switches/part/PI3USB30532). 
+This chip is supported by [upstream driver](https://github.com/torvalds/linux/blob/master/drivers/usb/typec/mux/pi3usb30532.c) which is not yet in our tree.
