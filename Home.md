@@ -24,7 +24,7 @@
 * DisplayPort / dock support
 * Audio support
 * USB
-  * with PD support, had xhci working via switch dock.
+  * xhci seems to work by default via switch dock
 
 ## Userland crap
 
