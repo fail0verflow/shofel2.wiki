@@ -120,3 +120,9 @@ static struct tegra_clk_pll_freq_table pll_u_freq_table[] = {
 }
 ```
 note that the p values are different in uboot and in linux.
+
+
+## Type C connector
+
+As per [teardown by techinsinde](http://techinsights.com/about-techinsights/overview/blog/nintendo-switch-teardown/), the Type C connector is connected through a Pericom
+[PI3USB30532](https://www.diodes.com/products/connectivity-and-timing/switches-mux/protocol-switches/usb-switches/part/PI3USB30532)
