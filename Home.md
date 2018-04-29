@@ -12,23 +12,30 @@
 * Is fan hysteresis actually working?
   * fan on switchos is more agressive: it is on @ 20% duty for larger range, and also will go up to 60% (via my soldering-iron heater)
   * linux only goes between 20% and 30%
+    * That's because we only use the on-die temperature sensors for fan control on Linux, not the discrete one, which is fine. Run Dolphin and block the fan port and watch it speed up. -SwtcR
+  * hysteresis seems broken though, I probably don't understand the thermal zone config properly -SwtcR
 
 ## Missing features
 
 * Coreboot splash screen
+  * Would also allow for early boot framebuffer debug and cleaner handover to U-Boot/Linux
 * Sleep / warmboot
+  * This needs a different Boot ROM exploit due to the signed lp0 resume code (but we have one)
 * DDR4 periodic training
-* Joycon init
+  * How necessary is this in practice? We need more people to just try 1600MHz mode without reclocking and see what happens
 * USB-C PD
   * had some success after porting L4T's PD support, before realizing there is mainline support ( https://github.com/torvalds/linux/tree/master/drivers/usb/typec )
+    * Is this actually useful? that seems to be mostly for mode switching, not PD. They are different (but related) things.
 * DisplayPort / dock support
 * Audio support
+  * Needs porting of the driver wholesale from L4T. Mainline has no Tegra X1 audio support (just some ACONNECT scaffolding). We do have a codec driver but it's useless alone.
 * USB
   * xhci seems to work by default via switch dock
 
 ## Userland crap
 
 * Joycon uinput daemon
+  * someone write ujoycond.py plz
 
 ## Misc
 
@@ -46,6 +53,7 @@
 * Linux
   * BH1730FVC ALS driver: https://patchwork.kernel.org/patch/10232199/
   * SDMMC UHS support on Tegra210 (w/ pad voltage control support infra): https://patchwork.ozlabs.org/patch/891757/ (+ 5 more in series)
+    * This is broken on some SD cards at least (Sandisk works, Samsung hangs), needs more testing
 
 ## Things already upstreamed
 
