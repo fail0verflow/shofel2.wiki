@@ -4,6 +4,7 @@
 
 * PCIe requires a reboot
   * seems to always fail *unless* linux has shutdown cleanly at least once. ie "fix" sequence doesn't seem to be in rom/coreboot/u-boot - rather somewhere in linux shutdown code?
+  * does it work if Linux somehow reboots uncleanly? could be a dependency issue in startup
 * Hang at boot "clk_pll_wait_for_lock: Timed out waiting for pll pll_d lock"
 * Panel/Framebuffer doesn't come up sometimes
 
