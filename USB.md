@@ -141,3 +141,8 @@ This chip is supported by [upstream driver](https://github.com/torvalds/linux/bl
 ## Power Delivery
 
 Power delivery is managed by chip BM92T36m which sits on i2c 0x18, and has the marking M92T36
+
+## usb gadget setup
+
+how to setup gadget using sysfs:
+https://events.static.linuxfound.org/sites/events/files/slides/USB%20Gadget%20Configfs%20API_0.pdf
