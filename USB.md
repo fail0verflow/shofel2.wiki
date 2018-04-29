@@ -68,6 +68,16 @@ and add the usb regulator (as per uboot own device tree)
 			enable-active-high;
 		};
 ```
+Then, you can configure the mux to use ehci instead of xhci:
+```
+				lanes {
+					usb2-0 {
+						nvidia,function = "snps"; // for ehci
+//						nvidia,function = "xusb"; // for xhci
+						status = "okay";
+					};
+				};
+```
 tegra210.dsi says:
 ```
 	usb@7d000000 {
