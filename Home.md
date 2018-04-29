@@ -43,6 +43,7 @@
   * CBFS fixes: https://lists.denx.de/pipermail/u-boot/2018-February/320484.html
 * Linux
   * BH1730FVC ALS driver: https://patchwork.kernel.org/patch/10232199/
+  * SDMMC UHS support on Tegra210 (w/ pad voltage control support infra): https://patchwork.ozlabs.org/patch/891757/ (+ 5 more in series)
 
 ## Things already upstreamed
 
