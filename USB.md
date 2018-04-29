@@ -2,7 +2,7 @@
 
 Tegra manual contains all info on how usb works on TegraX1:
 https://developer.nvidia.com/embedded/downloads#?search=TRM
-(behind nvidia developer program wall)
+(behind nvidia developer program wall) USB Chapter is Chapter 22 (starting page 1321)
 
 ![image](https://user-images.githubusercontent.com/109859/39405143-c8ccbdf0-4b9f-11e8-8b6d-52cb40a28410.png)
 
