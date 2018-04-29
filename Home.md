@@ -11,7 +11,7 @@
 
 * Is fan hysteresis actually working?
   * fan on switchos is more agressive: it is on @ 20% duty for larger range, and also will go up to 60% (via my soldering-iron heater)
-* linux only goes between 20% and 30%
+  * linux only goes between 20% and 30%
 
 ## Missing features
 
@@ -20,9 +20,11 @@
 * DDR4 periodic training
 * Joycon init
 * USB-C PD
+  * had some success after porting L4T's PD support, before realizing there is mainline support ( https://github.com/torvalds/linux/tree/master/drivers/usb/typec )
 * DisplayPort / dock support
 * Audio support
 * USB
+  * with PD support, had xhci working via switch dock.
 
 ## Userland crap
 
