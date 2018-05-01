@@ -38,10 +38,11 @@ The controller also supports USB device mode as well as powergating
 of the SuperSpeed and host-controller logic when not in use, but
 support for these is not yet implemented.
 ```
-There are some evidence the otg is supported in nvidia BSP aka L4T in https://devtalk.nvidia.com/default/topic/933330/jetson-tx1/jetson-tx1-usb3-0-otg
+otg aka udc is supported by nvidia BSP aka L4T as xudc.c, but requires a lot of infrastructure from L4T, which is hard to port in an upstream like kernel.
 
-Enabling this will probably require porting the 'xotg' driver from L4T.
+ChromeOS guys did it for the Pixel C (aka smaug, aka ryu), but the last kernel supported by ChromeOS is 3.18.
 
+So we have the choice of porting xudc.c either from L4T or from chromeOS.
 
 ### ehci
 
@@ -131,6 +132,12 @@ static struct tegra_clk_pll_freq_table pll_u_freq_table[] = {
 ```
 note that the p values are different in uboot and in linux.
 
+The previous modifications successfully enable ehci driver for linux, but ehci is host only, we still need the udc driver in order to enable otg. The udc driver is available in L4T, and also visible in early [bring-up linux of smaug kernels](https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/271922), but it [was later abandoned in favor of xudc.c](https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/296770).
+
+
+### USB on u-boot
+
+u-boot supports both host and device modes via ehci-tegra.c
 
 ## Type C connector
 
