@@ -132,7 +132,7 @@ static struct tegra_clk_pll_freq_table pll_u_freq_table[] = {
 ```
 note that the p values are different in uboot and in linux.
 
-The previous modifications successfully enable ehci driver for linux, but ehci is host only, we still need the udc driver in order to enable otg. The udc driver is available in L4T, and also visible in early [bring-up linux of smaug kernels](https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/271922), but it [was later abandoned in favor of xudc.c](https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/296770).
+The previous modifications successfully enable ehci driver for linux, but ehci is host only, we still need the udc driver in order to enable otg. The udc driver was available in L4T, and also visible in early [bring-up linux of smaug kernels](https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/271922), but it [was later abandoned in favor of xudc.c](https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/296770). The udc driver has been removed from L4T in ebfc015edbe
 
 
 ### USB on u-boot
