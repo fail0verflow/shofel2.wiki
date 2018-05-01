@@ -171,6 +171,25 @@ d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    ................
 e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    ................
 f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00    ................
 ```
+### fast charging
+
+By default linux setup charge at 500mA. In order to let it charge faster, you can do
+```
+echo 1500000 > /sys/class/power_supply/bq24190-charger/input_current_limit
+```
+
+and make sure that works in
+
+```
+cat /sys/class/power_supply/max170xx_battery/current_now
+```
+
+to prevent battery consumption, you can also shutdown the screen
+
+```
+echo 1 >/sys/class/backlight/backlight/brightness
+echo 1 >/sys/class/graphics/fb0/blank
+```
 
 ## usb gadget setup
 
