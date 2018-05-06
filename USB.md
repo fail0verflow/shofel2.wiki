@@ -149,6 +149,10 @@ This chip is supported by [upstream driver](https://github.com/torvalds/linux/bl
 
 Power delivery is managed by chip BM92T36m which sits on i2c 0x18, and has the marking M92T36
 
+[This repo](https://github.com/ROHMUSDC/ROHM_USB-PD_BM92T30-BM92T70-EVK-Demo) may have useful info.
+
+The switch firmware (obviously) has code to interact with the chip, but so does the [dock firmware](http://switchbrew.org/index.php?title=Dock) (it has 2 other rohm chips). The overall design is actually quite similar to the rohm evaluation kit design.
+
 dhewg has an usb dump of the comm to that chip:
 ```
 ~/ i2cdump -y 0 0x18
