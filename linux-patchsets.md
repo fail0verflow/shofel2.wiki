@@ -64,10 +64,12 @@ drm/tegra: Support for sync file-based fences in submit
 
 # From f0f
 
+## Not for upstream
+```
 arm64: dts: tegra: add support for Nintendo Switch
 add nintendo-switch_defconfig
 defconfig: reboot on panic
-
+```
 
 ## Done
 
@@ -122,19 +124,6 @@ trivial one liner:
 bq24190-charger: support bq24192
 ```
 
-### BH1730 support
-
-```
-bh1730: only wait for measurements if gain was changed
-bh1730: fix license (use spdx)
-bh1730: cosmetic changes + use ninty coeffs
-bh1730: we don't need I2C_FUNC_I2C anymore
-bh1730: use fancy NSEC_PER_USEC, ... defines
-bh1730: update w/ upstreaming changes
-bh1730: change channel configuration to something more standard
-bh1730: another pass of cleanups for upstreaming
-```
-
 ### of-thermal hwmon
 ```
 of-thermal: allow enabling hwmon
@@ -164,8 +153,18 @@ Need to be cleaned up a split in 3 parts:
 
 ### Light sensor: bh1730fvc
 
+https://patchwork.kernel.org/patch/10246391/
+
 ```
 iio: light: add driver for bh1730fvc chips
+bh1730: only wait for measurements if gain was changed
+bh1730: fix license (use spdx)
+bh1730: cosmetic changes + use ninty coeffs
+bh1730: we don't need I2C_FUNC_I2C anymore
+bh1730: use fancy NSEC_PER_USEC, ... defines
+bh1730: update w/ upstreaming changes
+bh1730: change channel configuration to something more standard
+bh1730: another pass of cleanups for upstreaming
 ```
 
 ### missing SKU for tegra A02
