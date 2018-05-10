@@ -44,7 +44,7 @@ ChromeOS guys did it for the Pixel C (aka smaug, aka ryu), but the last kernel s
 
 So we have the choice of porting xudc.c either from L4T or from chromeOS.
 
-### ehci
+### ehci and tegra_udc
 
 device tree for ehci is: usb@7d000000
 ```
@@ -133,6 +133,9 @@ static struct tegra_clk_pll_freq_table pll_u_freq_table[] = {
 note that the p values are different in uboot and in linux.
 
 The previous modifications successfully enable ehci driver for linux, but ehci is host only, we still need the udc driver in order to enable otg. The udc driver was available in L4T, and also visible in early [bring-up linux of smaug kernels](https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/271922), but it [was later abandoned in favor of xudc.c](https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/296770). The udc driver has been removed from L4T in ebfc015edbe
+
+
+[attempt](https://github.com/tardyp/switch-linux/commit/8efd0af4de4090cd4b6b50537c3b63d6a18d4bd3) has been made to enable the tegra_udc driver from chromium in our tree. It is not yet fully working (the host recognise the configured gadget, but communications get stucked for some reason).
 
 
 ### USB on u-boot
