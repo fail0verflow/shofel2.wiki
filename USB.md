@@ -146,7 +146,10 @@ u-boot supports both host and device modes via ehci-tegra.c
 
 As per [teardown by techinsinde](http://techinsights.com/about-techinsights/overview/blog/nintendo-switch-teardown/), the Type C connector is connected through a Pericom
 [PI3USB30532](https://www.diodes.com/products/connectivity-and-timing/switches-mux/protocol-switches/usb-switches/part/PI3USB30532). 
-This chip is supported by [upstream driver](https://github.com/torvalds/linux/blob/master/drivers/usb/typec/mux/pi3usb30532.c) which is not yet in our tree.
+This passive mux chip handles the switch between full usb3 mode and display port (DP).
+Configuring this chip is one key to enabling docking station graphics.
+
+This chip is supported by [4.17 driver](https://github.com/torvalds/linux/blob/master/drivers/usb/typec/mux/pi3usb30532.c) which is in our the [4.17 rebase tree](https://github.com/tardyp/switch-linux/commits/rebase_4.17).
 
 ## Power Delivery
 
